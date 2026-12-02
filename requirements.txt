@@ -1,0 +1,3 @@
+# Install this project and its training, demo, and development extras.
+# Package lists live in pyproject.toml so the two manifests do not drift.
+-e .[train,demo,dev]

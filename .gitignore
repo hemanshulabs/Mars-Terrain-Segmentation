@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Dataset, checkpoints, experiment logs, and generated artifacts
+/data/raw/
+/data/interim/
+/data/processed/
+/artifacts/
+/outputs/
+/checkpoints/
+/runs/
+/wandb/
+
+# Notebook noise
+.ipynb_checkpoints/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+mars-terrain-segmentation.md
+research-papers.txt

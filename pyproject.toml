@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mars-terrain-segmentation"
+version = "0.1.0"
+description = "Research pipeline for semantic segmentation of Mars rover terrain imagery."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+train = [
+    "torch",
+    "torchvision",
+    "albumentations",
+    "segmentation-models-pytorch",
+    "transformers",
+    "opencv-python-headless",
+    "Pillow",
+    "PyYAML",
+    "numpy",
+    "pandas",
+    "tqdm",
+    "tensorboard",
+]
+demo = ["gradio", "Pillow", "numpy"]
+dev = ["pytest", "ruff"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

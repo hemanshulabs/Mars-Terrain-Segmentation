@@ -1,0 +1,27 @@
+{
+  "name": "ai4mars-merged-v0.6-msl-navcam-nav",
+  "dataset_root": "data/raw/ai4mars-dataset-merged-0.6/ai4mars-dataset-merged-0.6",
+  "mission": "msl",
+  "camera": "ncam",
+  "taxonomy": "NAV",
+  "class_names": {
+    "0": "soil",
+    "1": "bedrock",
+    "2": "sand",
+    "3": "big rock"
+  },
+  "ignore_value": 255,
+  "train_images": "msl/ncam/images/edr",
+  "train_labels": "msl/ncam/labels/train",
+  "test_images": "msl/ncam/images/edr",
+  "test_labels": "msl/ncam/labels/test/masked-gold-min3-100agree",
+  "test_label_suffix": "_merged",
+  "rover_masks": "msl/ncam/images/mxy",
+  "range_masks": "msl/ncam/images/rng-30m",
+  "image_marker": "EDR",
+  "rover_mask_marker": "MXY",
+  "range_mask_marker": "RNG",
+  "mask_positive_means_ignore": true,
+  "missing_mask_policy": "skip",
+  "manifest_output": "data/interim/manifests/msl_navcam_v06.csv"
+}

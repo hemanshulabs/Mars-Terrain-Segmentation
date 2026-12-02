@@ -1,0 +1,30 @@
+{
+  "experiment_name": "msl_navcam_unet_baseline",
+  "data": {
+    "manifest": "data/interim/manifests/msl_navcam_v06_grouped_splits.csv",
+    "dataset_path_prefix": "data/raw/ai4mars-dataset-merged-0.6/ai4mars-dataset-merged-0.6",
+    "class_names": ["soil", "bedrock", "sand", "big_rock"],
+    "ignore_index": 255,
+    "input_size": [256, 256],
+    "apply_rover_and_range_masks": true
+  },
+  "model": {
+    "architecture": "unet",
+    "in_channels": 3,
+    "base_channels": 16
+  },
+  "training": {
+    "seed": 42,
+    "device": "auto",
+    "epochs": 20,
+    "batch_size": 4,
+    "num_workers": 0,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "class_weighting": "none"
+  },
+  "output": {
+    "root": "artifacts/runs",
+    "experiment_name": "msl_navcam_unet_baseline"
+  }
+}

@@ -1,0 +1,24 @@
+name: mars-terrain-segmentation
+
+services:
+  ml:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        INSTALL_EXTRAS: ${INSTALL_EXTRAS:-train,dev}
+        TORCH_INDEX_URL: ${TORCH_INDEX_URL:-}
+    image: mars-terrain-segmentation:dev
+    working_dir: /workspace
+    command: ["sleep", "infinity"]
+    init: true
+    stdin_open: true
+    tty: true
+    volumes:
+      - .:/workspace
+
+  ml-gpu:
+    extends:
+      service: ml
+    profiles: [gpu]
+    gpus: all
